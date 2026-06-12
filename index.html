@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3: The Process of Reading | ScholarNest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --deep: #0f2027;
+    --accent: #0ea5e9;
+    --teal: #0d9488;
+    --green: #16a34a;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --violet: #7c3aed;
+    --pale: #f0f9ff;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --mid: #64748b;
+    --shadow: 0 4px 24px rgba(15,32,39,0.10);
+    --card: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:var(--pale); color:var(--ink); line-height:1.7; }
+
+  /* NAV */
+  nav {
+    background:var(--deep); padding:0 1.5rem; height:62px;
+    display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,0.3);
+  }
+  .logo { display:flex; align-items:center; gap:9px; text-decoration:none; }
+  .logo-icon { width:36px; height:36px; background:linear-gradient(135deg,#0ea5e9,#d97706); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; }
+  .logo-text { font-family:'Playfair Display',serif; font-size:1.2rem; color:#fff; font-weight:700; }
+  .logo-text span { color:#fbbf24; }
+  .nav-links { display:flex; gap:0.3rem; list-style:none; overflow-x:auto; }
+  .nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.76rem; font-weight:500; padding:4px 10px; border-radius:5px; white-space:nowrap; transition:all 0.2s; }
+  .nav-links a:hover { background:rgba(255,255,255,0.1); color:white; }
+
+  /* HERO */
+  .hero {
+    background:linear-gradient(135deg,#0f2027 0%,#203a43 50%,#2c5364 100%);
+    color:white; padding:4.5rem 2rem 3.5rem; text-align:center; position:relative; overflow:hidden;
+  }
+  .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:320px; height:320px; background:radial-gradient(circle,rgba(14,165,233,0.18),transparent 70%); border-radius:50%; }
+  .hero::after { content:''; position:absolute; bottom:-60px; left:-60px; width:260px; height:260px; background:radial-gradient(circle,rgba(217,119,6,0.14),transparent 70%); border-radius:50%; }
+  .hero-badge { display:inline-block; background:rgba(14,165,233,0.18); border:1px solid rgba(14,165,233,0.4); color:#7dd3fc; font-size:0.72rem; font-weight:600; padding:3px 13px; border-radius:20px; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:1rem; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,5vw,3.3rem); font-weight:900; line-height:1.15; margin-bottom:0.9rem; }
+  .hero h1 span { color:#fbbf24; }
+  .hero p { font-size:1rem; color:rgba(255,255,255,0.68); max-width:560px; margin:0 auto 2rem; }
+  .hero-toc { display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; position:relative; z-index:1; }
+  .toc-chip { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); color:rgba(255,255,255,0.82); font-size:0.75rem; padding:4px 12px; border-radius:18px; text-decoration:none; transition:all 0.2s; }
+  .toc-chip:hover { background:rgba(14,165,233,0.25); border-color:var(--accent); color:white; }
+
+  /* MAIN */
+  main { max-width:980px; margin:0 auto; padding:2.5rem 1.4rem 5rem; }
+
+  /* SECTION */
+  .section { margin-bottom:3rem; }
+  .section-header { display:flex; align-items:center; gap:0.9rem; margin-bottom:1.4rem; padding-bottom:0.7rem; border-bottom:2px solid var(--border); }
+  .section-num { font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:600; color:var(--accent); background:rgba(14,165,233,0.08); padding:3px 9px; border-radius:5px; border:1px solid rgba(14,165,233,0.2); white-space:nowrap; }
+  .section-title { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:700; color:var(--deep); }
+
+  .card { background:var(--card); border-radius:13px; padding:1.6rem; box-shadow:var(--shadow); border:1px solid var(--border); margin-bottom:1.1rem; }
+  .card p { color:#334155; margin-bottom:0.85rem; font-size:0.96rem; }
+  .card p:last-child { margin-bottom:0; }
+
+  .highlight-box { background:linear-gradient(135deg,#f0f9ff,#fff); border-left:4px solid var(--accent); padding:0.9rem 1.1rem; border-radius:0 9px 9px 0; margin:0.9rem 0; font-size:0.93rem; color:#334155; }
+  .amber-box { background:linear-gradient(135deg,#fffbeb,#fff); border-left:4px solid var(--amber); padding:0.9rem 1.1rem; border-radius:0 9px 9px 0; margin:0.9rem 0; font-size:0.93rem; color:#334155; }
+  .green-box { background:linear-gradient(135deg,#f0fdf4,#fff); border-left:4px solid var(--green); padding:0.9rem 1.1rem; border-radius:0 9px 9px 0; margin:0.9rem 0; font-size:0.93rem; color:#334155; }
+
+  .key-term { display:inline-block; background:rgba(14,165,233,0.1); color:var(--accent); padding:1px 7px; border-radius:4px; font-weight:600; font-size:0.92em; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.1rem; }
+  .four-col { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  @media(max-width:680px) { .two-col,.three-col,.four-col { grid-template-columns:1fr; } nav .nav-links { display:none; } }
+  @media(max-width:860px) { .three-col { grid-template-columns:1fr 1fr; } .four-col { grid-template-columns:1fr 1fr; } }
+
+  .info-card { background:var(--card); border-radius:10px; padding:1.15rem; border:1px solid var(--border); box-shadow:0 2px 7px rgba(0,0,0,0.05); }
+  .info-card h4 { font-size:0.88rem; font-weight:700; color:var(--deep); margin-bottom:0.4rem; }
+  .info-card p { font-size:0.82rem; color:#475569; margin-bottom:0; }
+
+  .tag { display:inline-block; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:10px; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.5px; }
+  .tag-blue { background:rgba(14,165,233,0.1); color:var(--accent); }
+  .tag-green { background:rgba(22,163,74,0.1); color:var(--green); }
+  .tag-amber { background:rgba(217,119,6,0.1); color:var(--amber); }
+  .tag-rose { background:rgba(225,29,72,0.1); color:var(--rose); }
+  .tag-violet { background:rgba(124,58,237,0.1); color:var(--violet); }
+  .tag-teal { background:rgba(13,148,136,0.1); color:var(--teal); }
+
+  .subsection-header { font-size:1rem; font-weight:700; color:var(--deep); margin:1.4rem 0 0.65rem; display:flex; align-items:center; gap:8px; }
+  .subsection-header::before { content:''; width:4px; height:16px; background:var(--teal); border-radius:2px; display:inline-block; }
+  .sub-num { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--teal); font-weight:600; background:rgba(13,148,136,0.1); padding:2px 7px; border-radius:4px; }
+
+  /* NUMBERED LIST */
+  .num-list { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+  .num-list li { display:flex; gap:10px; align-items:flex-start; font-size:0.87rem; color:#334155; padding:0.5rem 0.8rem; background:#f8fafc; border-radius:7px; border:1px solid var(--border); }
+  .num-badge { background:var(--accent); color:white; min-width:22px; height:22px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; flex-shrink:0; }
+
+  /* CRITICAL READING ITEMS */
+  .critical-list { display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; margin-top:0.8rem; }
+  @media(max-width:600px) { .critical-list { grid-template-columns:1fr; } }
+  .crit-item { background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.6rem 0.9rem; font-size:0.82rem; color:#334155; display:flex; gap:8px; align-items:flex-start; }
+  .crit-item::before { content:'→'; color:var(--accent); font-weight:700; flex-shrink:0; }
+
+  /* GEARS */
+  .gear-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1rem; }
+  @media(max-width:700px) { .gear-grid { grid-template-columns:1fr 1fr; } }
+  .gear-card { background:var(--card); border-radius:12px; padding:1.2rem; border:1px solid var(--border); box-shadow:var(--shadow); text-align:center; }
+  .gear-card .speed { font-family:'JetBrains Mono',monospace; font-size:0.85rem; font-weight:700; margin-bottom:0.3rem; }
+  .gear-card h4 { font-size:0.9rem; font-weight:700; color:var(--deep); margin-bottom:0.4rem; }
+  .gear-card p { font-size:0.79rem; color:var(--mid); }
+
+  /* SQ3R */
+  .sq3r-row { display:grid; grid-template-columns:repeat(5,1fr); gap:0.8rem; margin-top:1rem; }
+  @media(max-width:700px) { .sq3r-row { grid-template-columns:1fr 1fr; } }
+  .sq3r-card { background:var(--card); border-radius:10px; padding:1rem; border:1px solid var(--border); box-shadow:0 2px 8px rgba(0,0,0,0.06); text-align:center; }
+  .sq3r-card .letter { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--accent); line-height:1; }
+  .sq3r-card h4 { font-size:0.82rem; font-weight:700; color:var(--deep); margin:0.3rem 0; }
+  .sq3r-card p { font-size:0.76rem; color:var(--mid); }
+
+  /* READING ACTIVITIES TABS */
+  .tab-container { background:var(--card); border-radius:13px; box-shadow:var(--shadow); border:1px solid var(--border); overflow:hidden; }
+  .tab-header { display:grid; grid-template-columns:1fr 1fr 1fr; }
+  .tab-btn { padding:0.9rem; text-align:center; cursor:pointer; font-size:0.82rem; font-weight:600; transition:all 0.2s; border:none; background:var(--card); }
+  .tab-btn.before { color:var(--violet); border-bottom:3px solid transparent; }
+  .tab-btn.before.active { background:rgba(124,58,237,0.07); border-bottom-color:var(--violet); }
+  .tab-btn.during { color:var(--accent); border-bottom:3px solid transparent; }
+  .tab-btn.during.active { background:rgba(14,165,233,0.07); border-bottom-color:var(--accent); }
+  .tab-btn.after { color:var(--teal); border-bottom:3px solid transparent; }
+  .tab-btn.after.active { background:rgba(13,148,136,0.07); border-bottom-color:var(--teal); }
+  .tab-content { padding:1.5rem; display:none; }
+  .tab-content.active { display:block; }
+  .activity-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
+  @media(max-width:580px) { .activity-grid { grid-template-columns:1fr; } }
+  .activity-item { font-size:0.82rem; color:#334155; padding:0.45rem 0.7rem; background:#f8fafc; border-radius:6px; border:1px solid var(--border); display:flex; gap:7px; align-items:flex-start; }
+  .activity-item::before { content:'•'; font-weight:700; opacity:0.5; }
+
+  /* EYE MOVEMENT DIAGRAM */
+  .eye-diagram { background:var(--card); border-radius:13px; padding:1.8rem; box-shadow:var(--shadow); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; gap:2.5rem; flex-wrap:wrap; margin-bottom:1.1rem; }
+  .eye-legend { display:flex; flex-direction:column; gap:0.55rem; }
+  .eye-legend-item { display:flex; align-items:center; gap:9px; font-size:0.85rem; color:#334155; }
+  .eye-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+
+  /* PYRAMID */
+  .pyramid-wrap { background:var(--card); border-radius:13px; padding:1.8rem; box-shadow:var(--shadow); border:1px solid var(--border); text-align:center; margin-bottom:1.1rem; }
+  .pyramid-lines { display:flex; flex-direction:column; align-items:center; gap:4px; margin:1.2rem 0; }
+  .pyr-line { background:linear-gradient(135deg,#0ea5e9,#0d9488); color:white; border-radius:4px; padding:5px 10px; font-size:0.79rem; font-weight:500; text-align:center; }
+
+  /* READING SKILLS GRID */
+  .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.9rem; }
+  @media(max-width:680px) { .skills-grid { grid-template-columns:1fr; } }
+  .skill-card { background:var(--card); border-radius:10px; padding:1.1rem; border:1px solid var(--border); box-shadow:0 2px 6px rgba(0,0,0,0.05); }
+  .skill-card .icon { font-size:1.5rem; margin-bottom:0.4rem; }
+  .skill-card h4 { font-size:0.85rem; font-weight:700; color:var(--deep); margin-bottom:0.3rem; }
+  .skill-card p { font-size:0.79rem; color:var(--mid); }
+
+  /* SLOW READER */
+  .slow-reasons { display:flex; flex-direction:column; gap:0.55rem; }
+  .slow-item { background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:0.65rem 1rem; display:flex; gap:9px; align-items:flex-start; font-size:0.84rem; color:#334155; }
+  .slow-item::before { content:'⚠'; font-size:0.85rem; flex-shrink:0; }
+
+  /* COMPREHENSION */
+  .comp-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; }
+  @media(max-width:580px) { .comp-grid { grid-template-columns:1fr; } }
+  .comp-item { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.65rem 1rem; font-size:0.83rem; color:#334155; display:flex; gap:9px; }
+  .comp-item::before { content:'✓'; color:#16a34a; font-weight:700; flex-shrink:0; }
+
+  /* QUESTIONS */
+  .questions-section { background:linear-gradient(135deg,#0f2027,#203a43); border-radius:15px; padding:2.2rem; color:white; margin-top:2.5rem; }
+  .questions-section h2 { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1.3rem; color:#fbbf24; }
+  .q-list { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+  .q-list li { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.11); padding:0.75rem 1rem; border-radius:9px; font-size:0.87rem; display:flex; gap:10px; align-items:flex-start; }
+  .q-num { background:var(--accent); color:white; border-radius:5px; min-width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700; flex-shrink:0; }
+
+  footer { background:var(--deep); color:rgba(255,255,255,0.45); text-align:center; padding:1.4rem; font-size:0.78rem; }
+  footer span { color:#fbbf24; }
+
+  /* RETENTION TABLE */
+  .retention-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-top:1rem; }
+  @media(max-width:640px) { .retention-grid { grid-template-columns:1fr; } }
+  .ret-card { background:var(--card); border-radius:10px; padding:1.1rem; border:1px solid var(--border); }
+  .ret-card h4 { font-size:0.85rem; font-weight:700; color:var(--deep); margin-bottom:0.4rem; border-bottom:2px solid; padding-bottom:0.4rem; }
+  .ret-card.r1 h4 { border-color:var(--accent); color:var(--accent); }
+  .ret-card.r2 h4 { border-color:var(--teal); color:var(--teal); }
+  .ret-card.r3 h4 { border-color:var(--violet); color:var(--violet); }
+  .ret-card p { font-size:0.81rem; color:#475569; }
+
+  /* BRAIN DIAGRAM */
+  .brain-box { background:var(--card); border-radius:13px; padding:1.6rem; box-shadow:var(--shadow); border:1px solid var(--border); margin-bottom:1.1rem; }
+  .hemi-row { display:grid; grid-template-columns:1fr auto 1fr; gap:1rem; align-items:center; margin-top:1rem; }
+  .hemi-card { border-radius:10px; padding:1.1rem; text-align:center; }
+  .hemi-card.left { background:linear-gradient(135deg,#eff6ff,#fff); border:1px solid #bfdbfe; }
+  .hemi-card.right { background:linear-gradient(135deg,#faf5ff,#fff); border:1px solid #ddd6fe; }
+  .hemi-card h4 { font-size:0.85rem; font-weight:700; margin-bottom:0.35rem; }
+  .hemi-card.left h4 { color:var(--accent); }
+  .hemi-card.right h4 { color:var(--violet); }
+  .hemi-card p { font-size:0.79rem; color:#475569; }
+  .hemi-plus { font-size:1.5rem; color:var(--mid); font-weight:700; text-align:center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🦉</div>
+    <div class="logo-text">Scholar<span>Nest</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#growth">3.1 Growth</a></li>
+    <li><a href="#chars">3.2 Characteristics</a></li>
+    <li><a href="#learning">3.3–3.6</a></li>
+    <li><a href="#efficient">3.9 Efficient</a></li>
+    <li><a href="#purposes">3.10 Purposes</a></li>
+    <li><a href="#brain">3.11 Brain</a></li>
+    <li><a href="#comprehension">3.12 Comprehension</a></li>
+    <li><a href="#activities">3.13–3.15</a></li>
+    <li><a href="#faster">3.16 Faster</a></li>
+    <li><a href="#skills">3.17 Skills</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">Chapter 3 · Communication Skills</div>
+  <h1>The Process of <span>Reading</span></h1>
+  <p>A complete visual study guide: reading for growth, critical reading, efficient reading, the SQ3R method, gears of reading, eye movement, comprehension, retention and more.</p>
+  <div class="hero-toc">
+    <a href="#growth" class="toc-chip">3.1 Growth &amp; Enrichment</a>
+    <a href="#chars" class="toc-chip">3.2 Characteristics</a>
+    <a href="#learning" class="toc-chip">3.3 Reading for Learning</a>
+    <a href="#critical" class="toc-chip">3.6 Critical Reading</a>
+    <a href="#efficient" class="toc-chip">3.9 Efficient Reading</a>
+    <a href="#purposes" class="toc-chip">3.10 Basic Purposes</a>
+    <a href="#brain" class="toc-chip">3.11 Brain &amp; Reading</a>
+    <a href="#comprehension" class="toc-chip">3.12 Comprehension</a>
+    <a href="#activities" class="toc-chip">3.13–3.15 Activities</a>
+    <a href="#faster" class="toc-chip">3.16 Faster Comprehension</a>
+    <a href="#skills" class="toc-chip">3.17 Reading Skills</a>
+  </div>
+</section>
+
+<main>
+
+  <!-- INTRO -->
+  <div class="card" style="margin-bottom:2.2rem; background:linear-gradient(135deg,#fff,#f0f9ff); border-color:#bae6fd;">
+    <p>The question today is not just <em>"Can you read?"</em> but <strong>"Can you read well?"</strong> Reading makes us liberated. The more we read, the freer we become. It is only through reading we see possibilities, alternatives and options that we could not see before.</p>
+    <p>An average reader reading <strong>30 minutes a day</strong> would read <strong>40 books a year</strong> — a great education. However, we should be very selective and our reading should be critical — questioning what the author says, testing his reasoning. At the end we should talk about our reading, which forces us to digest what we have read.</p>
+  </div>
+
+  <!-- 3.1 GROWTH -->
+  <section class="section" id="growth">
+    <div class="section-header">
+      <span class="section-num">§ 3.1</span>
+      <h2 class="section-title">Reading for Growth and Enrichment</h2>
+    </div>
+    <div class="card">
+      <p>Reading as a part of daily life <span class="key-term">expands the horizons of our awareness</span>. It makes us see through numerous eyes, hear with many ears and think through abler minds. The habit of reading is necessary in the practical management of our world.</p>
+      <div class="four-col" style="margin:1rem 0;">
+        <div class="info-card" style="text-align:center;"><div style="font-size:1.6rem;">🎯</div><h4>Achieving More</h4></div>
+        <div class="info-card" style="text-align:center;"><div style="font-size:1.6rem;">📋</div><h4>Organizing Better</h4></div>
+        <div class="info-card" style="text-align:center;"><div style="font-size:1.6rem;">🎭</div><h4>Amusement &amp; Enlightenment</h4></div>
+        <div class="info-card" style="text-align:center;"><div style="font-size:1.6rem;">🌅</div><h4>Escaping Reality</h4></div>
+      </div>
+      <div class="highlight-box">
+        Reading is not only going through a printed page. It is a <strong>transmission of ideas, facts, feelings and decisions</strong> from the mind and soul of an author to the mind and soul of a person who reads. In reading the author communicates through the printed word.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.2 CHARACTERISTICS -->
+  <section class="section" id="chars">
+    <div class="section-header">
+      <span class="section-num">§ 3.2</span>
+      <h2 class="section-title">Characteristics of Reading</h2>
+    </div>
+    <div class="card">
+      <p>The characteristics of efficient reading are:</p>
+      <ul class="num-list" style="margin-top:0.8rem;">
+        <li><div class="num-badge">1</div> The ability to read with ease — effortless, a matter of enjoyment rather than an ordeal.</li>
+        <li><div class="num-badge">2</div> The ability to read rapidly, <strong>skimming and picking out relevant ideas</strong>.</li>
+        <li><div class="num-badge">3</div> The ability to understand well, going for logical concepts for general understanding.</li>
+        <li><div class="num-badge">4</div> To identify what the author's mind is trying to convey.</li>
+        <li><div class="num-badge">5</div> To relate that understanding with one's own situation, knowledge and experience.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3.3 – 3.6 -->
+  <section class="section" id="learning">
+    <div class="section-header">
+      <span class="section-num">§ 3.3–3.6</span>
+      <h2 class="section-title">Reading for Learning, Inquiry & Responding</h2>
+    </div>
+    <div class="two-col">
+      <div class="info-card">
+        <div class="tag tag-blue">§ 3.3</div>
+        <h4>Reading for Learning</h4>
+        <p>If reading is to be done for learning, it is necessary that it be conducted as an <strong>inquiry</strong>. The reader must gather and process information, raise questions, develop hypotheses, test and evaluate findings, draw inferences and reach conclusions.</p>
+      </div>
+      <div class="info-card">
+        <div class="tag tag-green">§ 3.4</div>
+        <h4>The Library's Role</h4>
+        <p>For cultivating standard reading abilities, the <strong>library acts as a motivational force</strong> for promoting curiosity and for building up irresistible learning pressures which make students assimilate and accommodate discrepant events to cognitive needs.</p>
+      </div>
+      <div class="info-card">
+        <div class="tag tag-amber">§ 3.5</div>
+        <h4>Reading is Responding</h4>
+        <p>Reading acts as a stimulus to images, memories and identification of fresh and creative thought. It contributes to the development of values in life, generates reassurance, injects curiosity and zest for living, and develops compassion and courage. Cognitive processes: <strong>assimilation and accommodation</strong>.</p>
+      </div>
+      <div class="info-card" id="critical">
+        <div class="tag tag-rose">§ 3.6</div>
+        <h4>Critical Reading</h4>
+        <p>Critical reading is the <strong>evaluation and reconstruction of the message of the author</strong>. It involves a three-dimensional model: <em>logical dimension, critical dimension and pragmatic dimension</em>. It happens when a reader evaluates the text, its texture, style and various philosophical aspects.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.1rem;">
+      <div class="subsection-header">Processes in Critical Reading</div>
+      <div class="critical-list">
+        <div class="crit-item">To grasp the meaning of a statement</div>
+        <div class="crit-item">To judge the ambiguities, if any, in the reasoning</div>
+        <div class="crit-item">To judge statements that contradict each other</div>
+        <div class="crit-item">To judge the specificity of statements</div>
+        <div class="crit-item">To judge if the statement is an actual application of a principle</div>
+        <div class="crit-item">To judge the reliability of an observation</div>
+        <div class="crit-item">To judge if a conclusion follows necessarily</div>
+        <div class="crit-item">To judge if the conclusion required is inductive</div>
+        <div class="crit-item">To judge if a problem has been identified</div>
+        <div class="crit-item">To judge if something is an assumption</div>
+        <div class="crit-item">To judge the inadequacy of a definition</div>
+        <div class="crit-item">To judge the acceptability of the statement</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.7 SKILLS FOR READING -->
+  <section class="section" id="skillsdev">
+    <div class="section-header">
+      <span class="section-num">§ 3.7</span>
+      <h2 class="section-title">Developing Skills in Reading</h2>
+    </div>
+    <div class="card">
+      <p>For developing skills in reading the following points should be taken care of:</p>
+      <ul class="num-list" style="margin-top:0.9rem;">
+        <li><div class="num-badge">1</div> Interpreting the facts accurately.</li>
+        <li><div class="num-badge">2</div> Grasping the general idea.</li>
+        <li><div class="num-badge">3</div> Identifying the sequence in the ideas read.</li>
+        <div class="num-badge" style="display:none"></div>
+        <li><div class="num-badge">4</div> Recognizing the central theme, coordinating and subordinating the points of the main idea.</li>
+        <li><div class="num-badge">5</div> Reaching a tentative conclusion.</li>
+        <li><div class="num-badge">6</div> Evaluating the ideas for relevance.</li>
+        <li><div class="num-badge">7</div> Recognizing the mood, tone and intention of the author.</li>
+        <li><div class="num-badge">8</div> Interpreting the graphic materials in the text.</li>
+        <li><div class="num-badge">9</div> Solving the problems through what has been read and understood.</li>
+        <li><div class="num-badge">10</div> Identifying the cause and effect relationships.</li>
+        <li><div class="num-badge">11</div> Classifying the ideas to visualize what has been read.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3.9 EFFICIENT READING -->
+  <section class="section" id="efficient">
+    <div class="section-header">
+      <span class="section-num">§ 3.9</span>
+      <h2 class="section-title">Efficient Reading</h2>
+    </div>
+    <div class="card">
+      <p>For efficient reading the requirement is that of <span class="key-term">silent reading</span>. It is one of the basic skills for reading at higher educational levels. It is done by acquiring facts and ideas with their relations out of reading material.</p>
+      <p>To improve reading skills we should: <strong>(i)</strong> identify specific difficulties, <strong>(ii)</strong> adopt appropriate remedial measures and practices, <strong>(iii)</strong> adopt ways to read faster and to understand faster too.</p>
+    </div>
+
+    <div class="skills-grid" style="margin-bottom:1.1rem;">
+      <div class="skill-card">
+        <div class="icon">👁️</div>
+        <h4>1. Vision Control</h4>
+        <p>In 5 minutes reading, eyes make about 1000 separated movements. Energy spent equals one hour's distant seeing — hinting at the need for rest during reading.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">⚙️</div>
+        <h4>2. Motor Adjustment</h4>
+        <p>Eyes move with jerks and stops, not smoothly. The <strong>span of recognition</strong> is the quantum of text seen at one fixation between two stops. Efficient reading = increasing one's span of recognition.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🚫</div>
+        <h4>3. Avoid Unnecessary Movements</h4>
+        <p>Tapping fingers, stomping feet, shrugging shoulders, moving legs, or listening to music while reading consume energy and reduce comprehension.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">⏱️</div>
+        <h4>4. Pace / Tenor of Reading</h4>
+        <p>An efficient reader records time consumed. Average rate for higher education: <strong>240 words per minute</strong>. Grade text gradually from less difficult to more difficult.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">📖</div>
+        <h4>5. Vocabulary</h4>
+        <p>Faster reading depends on a rich vocabulary. Rich vocabulary → faster comprehension → optimum fixations → faster reading. An efficient reader builds vocabulary constantly.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🔍</div>
+        <h4>6. Selection &amp; Skimming</h4>
+        <p>Select text based on critical evaluation of own knowledge level. Take a <strong>bird's-eye-view</strong> of the text by skimming before beginning actual reading.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">💡</div>
+        <h4>7. Central Thought</h4>
+        <p>An efficient reader is always in search of the <strong>central thought</strong> of the text selected and read.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">⚖️</div>
+        <h4>Facts vs Opinions</h4>
+        <p>An efficient reader also distinguishes between <strong>facts and opinions</strong> while reading — a critical skill for evaluating any text.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.10 BASIC PURPOSES -->
+  <section class="section" id="purposes">
+    <div class="section-header">
+      <span class="section-num">§ 3.10</span>
+      <h2 class="section-title">The Basic Purposes of Reading</h2>
+    </div>
+    <div class="two-col">
+      <div class="info-card" style="background:linear-gradient(135deg,#eff6ff,#fff); border-color:#bfdbfe;">
+        <div class="tag tag-blue">Purpose 1</div>
+        <h4>Identify Scope &amp; Organization</h4>
+        <p>The basic purpose of reading is to skim through the text with speed to identify its <strong>scope and organization</strong>.</p>
+      </div>
+      <div class="info-card" style="background:linear-gradient(135deg,#f0fdf4,#fff); border-color:#bbf7d0;">
+        <div class="tag tag-green">Purpose 2</div>
+        <h4>Alert &amp; Critical Attitude</h4>
+        <p>To master the fundamental contents of a book the reader also requires an <strong>alert and critical attitude</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.11 BRAIN -->
+  <section class="section" id="brain">
+    <div class="section-header">
+      <span class="section-num">§ 3.11</span>
+      <h2 class="section-title">Interaction Between Reading and Brain</h2>
+    </div>
+    <div class="brain-box">
+      <p style="color:#334155; font-size:0.95rem;">John Brierley (<em>Growing and Learning</em>, 1978) brought out the inter-relation between reading and brain activities:</p>
+      <div class="hemi-row">
+        <div class="hemi-card right">
+          <h4>🧠 Right Hemisphere</h4>
+          <p>Recognizes the <strong>position and sequence of words</strong></p>
+        </div>
+        <div class="hemi-plus">+</div>
+        <div class="hemi-card left">
+          <h4>🧠 Left Hemisphere</h4>
+          <p>Interprets the <strong>clues to meaning</strong> given or connoted by the individual words</p>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:1rem;">
+        When position and meaning are <strong>integrated by both hemispheres</strong> of the brain, the passage is comprehended. A poor reader due to over-concentration on individual words tends to miss the overall meaning — overactivity on one side of the brain might block activity on the other side.
+      </div>
+      <p style="color:#334155; font-size:0.93rem; margin-top:0.8rem;">The age old method of marking a difficult word with a finger and letting the eyes rove for meaning clues is effective — the finger acts as a <strong>solid point of reference</strong> so that the brain can explore meaning. An efficient reader breaks down difficult passages into manageable parts using right hemisphere, then uses the left to think about the author's meaning.</p>
+    </div>
+  </section>
+
+  <!-- 3.12 COMPREHENSION -->
+  <section class="section" id="comprehension">
+    <div class="section-header">
+      <span class="section-num">§ 3.12</span>
+      <h2 class="section-title">Comprehension in Reading</h2>
+    </div>
+    <div class="card">
+      <p>The ability of a reader to <span class="key-term">read between the lines</span> is the most appropriate single statement to visualize comprehension. A good comprehension depends on a <strong>rich vocabulary, high intelligence, sharp perception and a synthetic interpretation</strong>.</p>
+      <p>For qualitative comprehension we must remember the following points:</p>
+      <div class="comp-grid" style="margin-top:0.9rem;">
+        <div class="comp-item">Associating experiences with meaning</div>
+        <div class="comp-item">Reacting to sensory images</div>
+        <div class="comp-item">Interpreting the connotations and denotations</div>
+        <div class="comp-item">Realizing the role of context in understanding words, sentences and paragraphs</div>
+        <div class="comp-item">Developing the ability to identify the main ideas or themes</div>
+        <div class="comp-item">Inculcating the ability to enlarge the meaning of what has been read</div>
+        <div class="comp-item">Sharpening the ability to anticipate while reading and connect with what precedes</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="subsection-header">A Learner-Reader Must Pay Attention To:</div>
+      <ul class="num-list" style="margin-top:0.5rem;">
+        <li><div class="num-badge">a</div> To visualize the points or ideas he or she is going to find out in the specific reading task.</li>
+        <li><div class="num-badge">b</div> To be ready to identify the various stages concerning these points or ideas.</li>
+        <li><div class="num-badge">c</div> To ponder over such stages of progress.</li>
+        <li><div class="num-badge">d</div> To make inferences out of the details read.</li>
+        <li><div class="num-badge">e</div> To be alert when convert connectors like "The main point is," "finally," "consequently," "therefore," "thus," "however," "hence," "subsequently," "analytically," etc. pass by in the process of reading.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3.13-3.15 ACTIVITIES -->
+  <section class="section" id="activities">
+    <div class="section-header">
+      <span class="section-num">§ 3.13–3.15</span>
+      <h2 class="section-title">Reading Activities (Torrence &amp; Myres, 1970)</h2>
+    </div>
+    <div class="tab-container">
+      <div class="tab-header">
+        <button class="tab-btn before active" onclick="showTab('before')">📋 Before Reading (3.13)</button>
+        <button class="tab-btn during" onclick="showTab('during')">📖 During Reading (3.14)</button>
+        <button class="tab-btn after" onclick="showTab('after')">✅ After Reading (3.15)</button>
+      </div>
+      <div class="tab-content active" id="tab-before">
+        <div class="activity-grid">
+          <div class="activity-item">Defining the purpose of reading</div>
+          <div class="activity-item">Setting the target</div>
+          <div class="activity-item">Searching the resources</div>
+          <div class="activity-item">Selecting the facts</div>
+          <div class="activity-item">Arranging on difficulty level making frequency counts</div>
+          <div class="activity-item">Recollecting the knowledge required for learning</div>
+          <div class="activity-item">Recollecting the hypotheses, formulae, theories</div>
+          <div class="activity-item">Concern about the problem</div>
+          <div class="activity-item">Skimming the text</div>
+          <div class="activity-item">Awareness of limitations</div>
+          <div class="activity-item">Provocative questions requiring reader to examine information</div>
+          <div class="activity-item">Looking at materials from different psychological and sociological viewpoints</div>
+          <div class="activity-item">Deciding the posture</div>
+          <div class="activity-item">Deciding the place</div>
+          <div class="activity-item">Finding out the environment</div>
+          <div class="activity-item">Some idea about the method to be followed</div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-during">
+        <div class="activity-grid">
+          <div class="activity-item">Awareness of problems and difficulties in progress</div>
+          <div class="activity-item">Creative and constructive acceptance of limitations</div>
+          <div class="activity-item">Explorations made</div>
+          <div class="activity-item">Juxtaposing apparently irrelevant elements</div>
+          <div class="activity-item">Exploring and examining mysteries</div>
+          <div class="activity-item">Ascertaining the facts</div>
+          <div class="activity-item">Applying the previous knowledge</div>
+          <div class="activity-item">Reading with imagination</div>
+          <div class="activity-item">Generalization made</div>
+          <div class="activity-item">Predictions made</div>
+          <div class="activity-item">Identifying the important point</div>
+          <div class="activity-item">Employing judgement</div>
+          <div class="activity-item">Questions to be framed</div>
+          <div class="activity-item">Answers to be sought</div>
+          <div class="activity-item">Evaluation of style and language</div>
+          <div class="activity-item">Conceiving and perceiving the central idea</div>
+          <div class="activity-item">Deciding the pace of reading</div>
+          <div class="activity-item">Deciding the method of reading</div>
+          <div class="activity-item">Noting down the main points</div>
+          <div class="activity-item">Interpreting the text</div>
+          <div class="activity-item">Anticipating the sequence</div>
+          <div class="activity-item">Reading loudly the appropriate portions</div>
+          <div class="activity-item">Drawing conclusions</div>
+          <div class="activity-item">Analysis of the text</div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-after">
+        <div class="activity-grid">
+          <div class="activity-item">Awareness of the problem</div>
+          <div class="activity-item">Awareness and acknowledgement of potentialities</div>
+          <div class="activity-item">Concern about problems heightened</div>
+          <div class="activity-item">Constructive response</div>
+          <div class="activity-item">Creative and constructive acceptance of limitations</div>
+          <div class="activity-item">Elaborating what is read</div>
+          <div class="activity-item">Having divergent thinking</div>
+          <div class="activity-item">Imaginations examined</div>
+          <div class="activity-item">Experimentation required</div>
+          <div class="activity-item">Looking at the same material from several viewpoints</div>
+          <div class="activity-item">Summarizing, Defining, Paraphrasing, Precis writing</div>
+          <div class="activity-item">Finding out possible causes and consequences</div>
+          <div class="activity-item">Paradoxes examined</div>
+          <div class="activity-item">Discovering potentialities</div>
+          <div class="activity-item">Reorganization of information</div>
+          <div class="activity-item">Remedial measures taken</div>
+          <div class="activity-item">Returning to previously acquired skill</div>
+          <div class="activity-item">Systematic testing of hypotheses</div>
+          <div class="activity-item">Transforming and rearranging what is read</div>
+          <div class="activity-item">Self-initiation in learning</div>
+          <div class="activity-item">Taking the next step beyond what is known</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.16 FASTER COMPREHENSION -->
+  <section class="section" id="faster">
+    <div class="section-header">
+      <span class="section-num">§ 3.16</span>
+      <h2 class="section-title">Rules for Faster Comprehension</h2>
+    </div>
+
+    <div class="three-col" style="margin-bottom:1.1rem;">
+      <div class="info-card">
+        <div class="tag tag-blue">Rule 1</div>
+        <h4>Reading More</h4>
+        <p>Read much more than in the habit of reading. Read whenever one has a few spare minutes. A slow reader especially should read whenever possible.</p>
+      </div>
+      <div class="info-card">
+        <div class="tag tag-green">Rule 2</div>
+        <h4>Read for Main Ideas</h4>
+        <p>Stop wasting time on details. Push through for quick recognition of the main idea that details support and illustrate. Be more interested in the basic thinking of the writer than minor points.</p>
+      </div>
+      <div class="info-card">
+        <div class="tag tag-amber">Rule 3</div>
+        <h4>Challenge the Comprehension</h4>
+        <p>Fast readers are good readers. They have learned to understand written material quickly through constant practice in understanding. Fast readers read challenging material.</p>
+      </div>
+      <div class="info-card">
+        <div class="tag tag-rose">Rule 4</div>
+        <h4>Budget the Time</h4>
+        <p>Set a specific time and a reasonable but definite time limit to mobilize concentration in improving comprehension.</p>
+      </div>
+      <div class="info-card">
+        <div class="tag tag-violet">Rule 5</div>
+        <h4>Pacing</h4>
+        <p>Read always at top comprehension speed to constantly challenge understanding. The increased concentration from fast, aggressive reading sharpens understanding and enjoyment.</p>
+      </div>
+      <div class="info-card">
+        <div class="tag tag-teal">Rule 6</div>
+        <h4>Right Approach</h4>
+        <p>The essence of good reading is to be <strong>flexible</strong>: first decide the speed for a material beforehand, secondly vary the speed according to changes encountered. The approach to reading is with regard to using gears.</p>
+      </div>
+    </div>
+
+    <!-- GEARS -->
+    <div class="card">
+      <div class="subsection-header"><span class="sub-num">3.16.6</span> Gears of Reading</div>
+      <div class="gear-grid">
+        <div class="gear-card">
+          <div class="speed" style="color:var(--rose);">50–200 WPM</div>
+          <h4>⚙️ Study Reading</h4>
+          <p>For very difficult text or when 100% comprehension is required. Also called 'studying'. Read the same material more than once. Slow but high-powered gear.</p>
+        </div>
+        <div class="gear-card">
+          <div class="speed" style="color:var(--amber);">200–300 WPM</div>
+          <h4>⚙️⚙️ Slow Reading</h4>
+          <p>Normal reading speed followed by all. Used when text is difficult. Word by word or line by line progress. Generally considered inefficient reading.</p>
+        </div>
+        <div class="gear-card">
+          <div class="speed" style="color:var(--green);">300–800 WPM</div>
+          <h4>⚙️⚙️⚙️ Rapid Reading</h4>
+          <p>The most efficient and useful gear. For average difficulty texts needing 60–70% comprehension. Occasional slowing of pace for quality. Regular reading exercises required.</p>
+        </div>
+        <div class="gear-card">
+          <div class="speed" style="color:var(--accent);">600–60,000 WPM</div>
+          <h4>⚡ Skimming</h4>
+          <p>Fastest gear. Purposely misses words, sentences, even paragraphs. For overall idea or specific information. Low comprehension value. Neither line-by-line nor reading words in block.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKIMMING TYPES -->
+    <div class="card">
+      <div class="subsection-header"><span class="sub-num">3.16.6.4</span> Types of Skimming</div>
+      <div class="three-col">
+        <div class="info-card" style="background:linear-gradient(135deg,#eff6ff,#fff); border-color:#bfdbfe;">
+          <div class="tag tag-blue">Type 1</div>
+          <h4>📄 Scanning</h4>
+          <p>Eyes do not move rhythmically in blocks. Eyes wander across the page without regular fixations, picking out important words. Can begin at top or bottom. Move diagonally or erratically. Do not make line-by-line progress. Seek general impression quickly.</p>
+        </div>
+        <div class="info-card" style="background:linear-gradient(135deg,#f0fdf4,#fff); border-color:#bbf7d0;">
+          <div class="tag tag-green">Type 2</div>
+          <h4>📝 Sampling</h4>
+          <p>Choose certain parts of the text that possibly give an outline picture of the whole text — intro paragraph, first line of each paragraph, introduction and conclusion for a book, chapter headings. A more structured way than scanning to get the general outline.</p>
+        </div>
+        <div class="info-card" style="background:linear-gradient(135deg,#fffbeb,#fff); border-color:#fde68a;">
+          <div class="tag tag-amber">Type 3</div>
+          <h4>🔎 Locating</h4>
+          <p>A process of mental deduction to find some material in a text. Use the index at end of book or table of contents. Note how sections are headed. Regularly practising locating enables extracting information from a mass of text faster each time.</p>
+        </div>
+      </div>
+      <div class="amber-box" style="margin-top:1rem;">
+        <strong>When to use Scanning/Sampling:</strong> (1) Preview text before reading, (2) Review text after reading, (3) Refresh memory of main points, (4) Find bare outlines with paucity of time, (5) For easy and straightforward text, (6) Get general understanding of a subject without spending much time.
+      </div>
+    </div>
+
+    <!-- SQ3R -->
+    <div class="card" id="sq3r">
+      <div class="subsection-header"><span class="sub-num">3.16.6.6</span> The SQ3R Approach</div>
+      <div class="highlight-box">
+        <strong>The whole secret of reading lies in the SQ3R approach.</strong> For 1 hour of reading: 5 min surveying + 5 min questioning + 30 min reading + 15 min restating + 5 min reviewing.
+      </div>
+      <div class="sq3r-row">
+        <div class="sq3r-card">
+          <div class="letter">S</div>
+          <h4>Survey</h4>
+          <p>Get an overview — preface, contents, summaries. Skim through. Read first & last sentences, note italics, key words, graphs, diagrams.</p>
+        </div>
+        <div class="sq3r-card">
+          <div class="letter">Q</div>
+          <h4>Question</h4>
+          <p>Raise questions before reading on the title, contents, presentation. Reading is thinking + questioning. We remember best what we question.</p>
+        </div>
+        <div class="sq3r-card">
+          <div class="letter">R¹</div>
+          <h4>Read</h4>
+          <p>Select a quiet place. Be flexible. Take difficult matter slowly, light matter quickly. Read by thought units not word units. Employ breaks at intervals.</p>
+        </div>
+        <div class="sq3r-card">
+          <div class="letter">R²</div>
+          <h4>Restate</h4>
+          <p>Put book down at intervals and tell yourself what you have read. A reader who restates can remember <strong>three times more</strong> than one who does not.</p>
+        </div>
+        <div class="sq3r-card">
+          <div class="letter">R³</div>
+          <h4>Review</h4>
+          <p>Repeat the first four steps — skim back, survey headings, answer questions, restate central message. Gives confidence and satisfaction.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LABELLING -->
+    <div class="card">
+      <div class="subsection-header"><span class="sub-num">3.16.6.5</span> Labelling</div>
+      <p style="color:#334155; font-size:0.94rem;">Labelling is a reading technique in which we <strong>group letters and label them</strong> for understanding comprehension. We recognize a series of facts in a paragraph relating to the same aspect of a subject. Each label reminds of the facts that come under it.</p>
+      <div class="two-col" style="margin-top:0.9rem;">
+        <div class="info-card">
+          <div class="tag tag-teal">Function</div>
+          <h4>Framing Questions</h4>
+          <p>Labelling helps in framing questions, building a picture or structure of the text. We help ourselves in retention through labelling, reinforced by recalling the labels at regular intervals of reading.</p>
+        </div>
+        <div class="info-card">
+          <div class="tag tag-teal">Also called</div>
+          <h4>Dictation (3.16.6.7)</h4>
+          <p>Dictation is a type of dyadic communication — an art for doing day-to-day business efficiently. One must read and speak every syllable with equal emphasis. Care must be taken with homonyms. Dictation should be done in phrases with appropriate pauses. Develops capacity to speak extemporaneously.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.17 READING SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <span class="section-num">§ 3.17</span>
+      <h2 class="section-title">Reading Skills</h2>
+    </div>
+    <div class="skills-grid" style="margin-bottom:1.1rem;">
+      <div class="skill-card">
+        <div class="icon">🎯</div>
+        <h4>1. Precise Reading</h4>
+        <p>Time for cerebrating is more than time for actual reading. Study detailed figures, meditate on them and criticise them to find out implications.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">📥</div>
+        <h4>2. Reading to Pick Up Information</h4>
+        <p>Potential volume of information is infinite. Reader does random jottings, frames key questions and seeks answers. Discipline oneself not to go back to study a passage — avoid regression. Avoid sub-vocalising. Maximise eye-span.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🧠</div>
+        <h4>3. Reading — A Visual Process</h4>
+        <p>We do not read with eyes but with our <strong>mind</strong>. Eyes act as a vehicle of transmission flashing visual impulses that our brain interprets. Interpretations occur instantaneously or haltingly depending not on vision sharpness but on <strong>clarity of understanding and reflexive perception habits</strong>.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">👀</div>
+        <h4>4. Training of Eyes</h4>
+        <p>Eye training means <strong>increasing the eye-span, reducing visual regression</strong>, and getting a rhythmical and regular way of moving the eyes while reading.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🔄</div>
+        <h4>5. Control Visual Regression &amp; Wandering</h4>
+        <p>Visual regression = reading backward, letting eyes go back to words previously read. Visual wandering = drifting from actual word being read to something else. Both reduce speed and disrupt comprehension.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🎵</div>
+        <h4>6. Concentration</h4>
+        <p>Use a 3"×5" blank card with a 2cm×12cm rectangular hole placed across the opening line while reading. Prevents visual wandering and regression, increases concentration.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🌅</div>
+        <h4>7. Right State of Mind</h4>
+        <p>State of mind is very important. Read during your most productive time — some in early morning, some late morning, some afternoon or evening. Forceful and unwilling reading should be avoided.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">😌</div>
+        <h4>8. Relaxation for Reading</h4>
+        <p>For alert mind and body, reader must be in a relaxed state with no tension or confusion. Sit with back straight and upright, feet on floor — proper blood circulation and smooth flow of messages from nervous system to brain.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🧩</div>
+        <h4>9. Retention, Recall &amp; Restating</h4>
+        <p>Retention is not only what is stored in the conscious mind but also what is stored in the subconscious, unconscious and preconscious minds. Reinforce intermittently during reading to strengthen and lengthen memory trace. A reader who restates can remember <strong>3× more</strong>.</p>
+      </div>
+    </div>
+
+    <!-- EYE MOVEMENT -->
+    <div class="card">
+      <div class="subsection-header"><span class="sub-num">3.17.4</span> Training of Eyes — Eye Movement Details</div>
+      <div class="two-col">
+        <div class="info-card">
+          <div class="tag tag-blue">3.17.4.1</div>
+          <h4>Proper Eye Movement</h4>
+          <p>Eyes focus on a point and remain there for a fraction of a second. During this <strong>fixation</strong>, images are transmitted to the brain and words are read. Then eyes jerk sharply to the right, a new fixation is made, and the process continues. A skilful reader has <strong>3–5 pauses per line</strong>. An awkward reader has many more.</p>
+        </div>
+        <div class="info-card">
+          <div class="tag tag-blue">3.17.4.2</div>
+          <h4>Fixation</h4>
+          <p>Fixation is the technical term for the fractional second in which the eyes focus on a portion of a line of print. Our vision is clear only when eyes are stationary or fixated. The 'afterimage' — the image that remains for the briefest fraction of a second — creates the illusion of smooth and continuous vision even during alternating periods of sight and partial blindness.</p>
+        </div>
+        <div class="info-card">
+          <div class="tag tag-amber">3.17.4.3</div>
+          <h4>Conventional Eye Movement</h4>
+          <p>Movement of eyes from left to right is conventional for most languages. The direction is never a reason for slow pace of movement. For Hebrew (right to left) or Chinese (top to bottom), readers need adjustment — slower initially but catching up with practice.</p>
+        </div>
+        <div class="info-card">
+          <div class="tag tag-rose">3.17.4.4</div>
+          <h4>Fixation Time</h4>
+          <p>The poor reader has longer fixation time and moves lips/vocal cords or whispers to comprehend. Speed is limited to reading-aloud rate. The mind after having faster pace of comprehension gets accustomed to halting pace with added regressions and distractions.</p>
+        </div>
+        <div class="info-card">
+          <div class="tag tag-violet">3.17.4.5</div>
+          <h4>Perception &amp; Mental Activity</h4>
+          <p>Practising rapid perception helps a reader break a pattern of interpreting visual impulses less rapidly. Increasing usable vision and broadening spans of perception increase speed, comprehension accuracy and self-confidence.</p>
+        </div>
+        <div class="info-card">
+          <div class="tag tag-green">3.17.4.6</div>
+          <h4>Word Pyramid Reading</h4>
+          <p>Place a postcard with a small arrow on top of a word pyramid. Fixate eyes on arrowhead without moving. Draw card down slowly along the vertical line. This practice for 5–10 minutes daily widens the eye span.</p>
+        </div>
+      </div>
+
+      <!-- PYRAMID -->
+      <div class="pyramid-wrap" style="margin-top:1rem;">
+        <div style="font-size:0.82rem; color:var(--mid); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem;">📐 Sample Word Pyramid</div>
+        <div class="pyramid-lines">
+          <div class="pyr-line" style="width:100px;">Read daily</div>
+          <div class="pyr-line" style="width:120px;">Remain alert</div>
+          <div class="pyr-line" style="width:140px;">Read an hour</div>
+          <div class="pyr-line" style="width:165px;">Read what you like</div>
+          <div class="pyr-line" style="width:185px;">Meaning is the string</div>
+          <div class="pyr-line" style="width:205px;">Meaning only satisfies</div>
+          <div class="pyr-line" style="width:225px;">Mind is shaped by meaning</div>
+          <div class="pyr-line" style="width:245px;">Read the last paragraph first</div>
+          <div class="pyr-line" style="width:265px;">Keep a note of words in italics</div>
+          <div class="pyr-line" style="width:290px;">Meaning is all that really matters</div>
+          <div class="pyr-line" style="width:310px;">Read at least for an hour a day</div>
+          <div class="pyr-line" style="width:335px;">Mind thrives on meaning not on words</div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--mid); margin-top:0.7rem;">Each line is brought in one fixation — each cluster gives a single impulse generating a complete thought</p>
+      </div>
+    </div>
+
+    <!-- SLOW READER -->
+    <div class="card">
+      <div class="subsection-header">Why Does an Untrained Reader Read Too Slowly?</div>
+      <div class="slow-reasons">
+        <div class="slow-item">Has cultivated a wrong kind of practice in reading.</div>
+        <div class="slow-item">Follows unaggressive techniques of comprehension that interfere with total concentration and hinder responding to a page of print.</div>
+        <div class="slow-item">Has poor techniques of perception that cause an unnecessary time lag between the act of seeing and the mental interpretation of what he or she sees.</div>
+        <div class="slow-item">Reads slowly not because he or she is a poor reader but because he or she is an <strong>inefficient reader</strong>.</div>
+      </div>
+    </div>
+
+    <!-- RETENTION -->
+    <div class="card">
+      <div class="subsection-header"><span class="sub-num">3.17.9</span> Retention, Recall and Restating</div>
+      <div class="retention-grid">
+        <div class="ret-card r1">
+          <h4>Retention</h4>
+          <p>Not only what is stored in the conscious mind but also what is stored in the subconscious, unconscious and preconscious minds. The strength of memory is concerned with the nature of impact of material and quantum taken into the mind (memory trace).</p>
+        </div>
+        <div class="ret-card r2">
+          <h4>Recall</h4>
+          <p>Comes after understanding and retaining information. Recall the information by remembering the matter through association, contrast, juxtaposition and labelling. Our mind demands specific clues, specific environment and specific situations to recall.</p>
+        </div>
+        <div class="ret-card r3">
+          <h4>Restating</h4>
+          <p>Making restating a habit in reading. By restating we mean to put our book down at intervals and tell ourselves what we have read. A reader who restates can remember <strong>3× more</strong> than one who does not.</p>
+        </div>
+      </div>
+      <div class="green-box" style="margin-top:1rem;">
+        <strong>Key Insight:</strong> For becoming an efficient reader, one has to change his or her intellectual and psychological attitude towards reading. Reading means reading the <em>ideas</em> through words, phrases, sentences, diagrams, tables, even margins, indentations, spaces and punctuation. The main ideas are always more important than the minor details.
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <div class="questions-section">
+    <h2>📝 Practice Questions</h2>
+    <ul class="q-list">
+      <li><div class="q-num">1</div> How is a paraphrase different from a precis? Explain.</li>
+      <li><div class="q-num">2</div> What is the difference between a summary and a precis?</li>
+      <li><div class="q-num">3</div> What are the skills of effective reading?</li>
+      <li><div class="q-num">4</div> How do eye movements and eye fixations affect reading?</li>
+      <li><div class="q-num">5</div> Throw light on the factors affecting the style of reading.</li>
+      <li><div class="q-num">6</div> How do visual regression and visual wandering affect reading?</li>
+      <li><div class="q-num">7</div> Throw light on various kinds of reading and their appropriateness depending upon the nature of the text.</li>
+      <li><div class="q-num">8</div> What is the role of before-reading activities in reading?</li>
+      <li><div class="q-num">9</div> How do visual regression and visual wandering affect reading?</li>
+      <li><div class="q-num">10</div> What are the basic purposes of reading? Illustrate.</li>
+      <li><div class="q-num">11</div> What do you mean by reading efficiency? How could one improve one's reading efficiency?</li>
+      <li><div class="q-num">12</div> What are after reading activities? How do they indicate the right technique of reading?</li>
+      <li><div class="q-num">13</div> Throw light on the methodology of reading.</li>
+      <li><div class="q-num">14</div> "Reading means reaching the meaning." Explain.</li>
+      <li><div class="q-num">15</div> What are various kinds of reading? Explain.</li>
+      <li><div class="q-num">16</div> What is a precis? What are the characteristics of a good precis?</li>
+      <li><div class="q-num">17</div> What role do one's memory and retention have in effective reading?</li>
+      <li><div class="q-num">18</div> What is a synopsis and how is it different from an abstract?</li>
+      <li><div class="q-num">19</div> What tactics and strategies should one follow to become an efficient reader?</li>
+      <li><div class="q-num">20</div> What are the outcomes of reading? How do you know from the outcomes that you are following the right approach to reading?</li>
+      <li><div class="q-num">21</div> What is the role of one's vocabulary in efficient reading?</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <p>Made with ❤️ by <span>ScholarNest</span> · Chapter 3: The Process of Reading · An Approach to Communication Skills</p>
+</footer>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelector('.tab-btn.' + tab).classList.add('active');
+}
+</script>
+</body>
+</html>
